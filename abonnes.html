@@ -20,6 +20,7 @@
   <input type="search" id="q" class="srch" placeholder="Rechercher : nom ou e-mail" aria-label="Rechercher un abonné" autocomplete="off">
   <p class="sub" id="cnt"></p>
   <p class="abo-acts"><button type="button" class="act pri" id="csv">Exporter en CSV</button><button type="button" class="act" id="copy">Copier les e-mails</button></p>
+  <div class="card" id="mailbox"><p><b>Écrire à vos abonnés</b></p><p class="sub">Un e-mail s'ouvre dans Gmail avec les adresses en <b>copie cachée</b> (les abonnés ne voient pas les adresses des autres). Envoyez-le depuis la boîte e-mail de communication de l'hôtel. Par lots de 50 adresses pour rester dans les limites d'envoi.</p><p class="abo-acts"><select id="lot" aria-label="Lot d'adresses" hidden></select><button type="button" class="act pri" id="wr">Rédiger un e-mail</button></p><p class="sub">Désinscription : si un abonné le demande, supprimez-le de la liste (bouton « Supprimer »).</p></div>
   <div id="list"></div>
   <div id="none" class="card empty" hidden><p><b>Aucun abonné pour l'instant.</b></p><p class="sub">Les inscriptions du formulaire de la page d'accueil apparaîtront ici.</p></div>
   <p class="sub" id="err" role="alert" hidden></p>

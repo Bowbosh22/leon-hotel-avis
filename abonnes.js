@@ -29,5 +29,12 @@ $('csv').addEventListener('click',function(){
   l.href=u;l.download='abonnes-leon-hotel.csv';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},500)});
 $('copy').addEventListener('click',function(){var t=view().map(function(a){return a.email}).join(', ');
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('E-mails copiés')},function(){toast('Copie impossible')})});
+var LOT=50;
+function lots(){var m=view().map(function(a){return a.email}),o=[];for(var i=0;i<m.length;i+=LOT)o.push(m.slice(i,i+LOT));return o}
+function drawLots(){var s=$('lot'),n=lots().length,k=s.selectedIndex;s.hidden=n<2;s.innerHTML='';for(var i=0;i<n;i++){var o=document.createElement('option');o.value=i;o.textContent='Lot '+(i+1)+' / '+n;s.appendChild(o)}if(k>0&&k<n)s.selectedIndex=k;$('mailbox').hidden=!L.length}
+var _d=draw;draw=function(){_d();drawLots()};
+$('wr').addEventListener('click',function(){var a=lots()[+($('lot').value||0)]||[];if(!a.length){toast('Aucun abonné');return}
+  var body='Bonjour,\n\n\n\nCordialement,\nL\'équipe du Léon Hotel\nAvenue du Colonel Bisset, Brazzaville\n\nPour ne plus recevoir nos messages, répondez simplement « STOP » à cet e-mail.';
+  window.open('https://mail.google.com/mail/?view=cm&fs=1&bcc='+encodeURIComponent(a.join(','))+'&su='+encodeURIComponent('Léon Hotel — ')+'&body='+encodeURIComponent(body),'_blank','noopener')});
 load();
 })();
