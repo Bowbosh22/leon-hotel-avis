@@ -135,3 +135,10 @@
 .rs .notif button.act{cursor:pointer}.rs .notif .act:hover{border-color:var(--ink)}
 
 .srch{display:block;width:100%;font:inherit;padding:.8rem 1rem;margin:.9rem 0 .2rem;border:1.5px solid var(--soft);border-radius:.7rem;background:#fff;box-sizing:border-box}.srch:focus{outline:2px solid var(--ink);outline-offset:1px}
+
+/* page Abonnés */
+.abo-acts{display:flex;flex-wrap:wrap;gap:.45rem;margin:.4rem 0 1rem}
+.abo .act{font:700 .78rem var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--ink);background:#fff;border:1.5px solid var(--soft);border-radius:2rem;padding:.55rem .9rem;cursor:pointer}
+.abo .act.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.abo .act:hover{border-color:var(--ink)}
+.abo .card p{margin:.2rem 0}
