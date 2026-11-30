@@ -3,168 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta property="og:site_name" content="Hôtel de la Paix">
-<title>Hôtel de la Paix Brazzaville — Chambres, restaurant et bar</title>
-<meta name="description" content="Hôtel de la Paix à Poto-Poto, Brazzaville : chambres climatisées dès 50 000 FCFA, appartement F3, restaurant, bar, pâtisserie et réception 24h/24.">
-<link rel="canonical" href="https://bowbosh22.github.io/paix-hotel-demo/">
-<meta property="og:site_name" content="Hôtel de la Paix">
-<meta property="og:title" content="Hôtel de la Paix Brazzaville — Chambres, restaurant et bar">
-<meta property="og:description" content="Hôtel de la Paix à Poto-Poto, Brazzaville : chambres climatisées dès 50 000 FCFA, appartement F3, restaurant, bar, pâtisserie et réception 24h/24.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:url" content="https://bowbosh22.github.io/paix-hotel-demo/">
-<meta property="og:image" content="https://bowbosh22.github.io/paix-hotel-demo/og-image.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Hotel", "name": "Hôtel de la Paix", "url": "https://bowbosh22.github.io/paix-hotel-demo/", "image": "https://bowbosh22.github.io/paix-hotel-demo/og-image.jpg", "description": "Hôtel de la Paix à Poto-Poto, Brazzaville : chambres climatisées dès 50 000 FCFA, appartement F3, restaurant, bar, pâtisserie et réception 24h/24.", "address": {"streetAddress": "46 rue Yakomas, Poto-Poto", "addressLocality": "Brazzaville", "addressCountry": "CG", "@type": "PostalAddress"}, "priceRange": "50 000 – 150 000 FCFA", "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Climatisation", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Wi-Fi gratuit", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Parking gratuit", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Restaurant", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Bar-lounge", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Pâtisserie", "value": true}], "telephone": "+242066797580"}</script>
+<meta name="robots" content="noindex">
+<title>Votre avis — Léon Hotel</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Montserrat:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<script src="gate.js"></script>
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="home">
-<div class="promo">Maquette de démonstration réalisée par l'Atelier KPM · photos provisoires, contenus à valider avec l'hôtel</div>
-<header class="site"><div class="bar">
-  <div class="left"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="overlay"><span class="burger" aria-hidden="true"></span><span>Menu</span></button>
-  <nav class="top-links" aria-label="Liens rapides"><a href="chambres.html">Chambres</a><a href="restaurant-bar.html">Restaurant &amp; Bar</a><a href="evenements.html">Événements</a><a href="galerie.html">Galerie</a><a href="contact.html">Contact</a></nav></div>
-  <a class="brand" href="index.html" aria-label="Hôtel de la Paix, accueil"><img class="mark" src="logo-mark.png" alt="" width="44" height="44"><span class="wm"><b>LA PAIX</b><i>HÔTEL</i></span></a>
-  <a class="btn sm" href="contact.html#reserver">Réserver</a>
-</div></header>
-<div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-label="Menu principal">
-  <div class="ov-top"><button class="menu-btn" id="menuClose" type="button">Fermer ✕</button><a class="btn sm inv" href="contact.html#reserver">Réserver</a></div>
-  <nav class="ov-nav" aria-label="Navigation principale"><a href="chambres.html">Chambres</a><a href="restaurant-bar.html">Restaurant &amp; Bar</a><a href="evenements.html">Événements</a><a href="galerie.html">Galerie</a><a href="contact.html">Contact</a></nav>
-  <div class="ov-sub">
-    <div><p class="mono">L'hôtel</p><a href="chambres.html#services">Services</a><a href="index.html#autour">Autour de l'hôtel</a></div>
-    <div><p class="mono">Contact</p><a href="contact.html#reserver">Demande de réservation</a><span>46 rue Yakomas, Poto-Poto<br>Brazzaville, République du Congo</span></div>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="wm" aria-label="Léon Hotel"><b>LEON</b><i>HOTEL</i></div>
+    <div class="lang" role="group" aria-label="Langue"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button></div>
   </div>
+  <div class="hero">
+    <span class="where" id="where" hidden></span>
+    <h1 id="title"></h1>
+    <p class="sub" id="sub"></p>
+  </div>
+
+  <section class="card" id="pick" hidden>
+    <h2 id="pickT"></h2>
+    <div class="svc" id="svcs"></div>
+  </section>
+
+  <form id="form" hidden novalidate>
+    <section class="card">
+      <h2 id="rateT"></h2>
+      <div class="stars" id="stars" role="group"></div>
+      <div class="rlabel" id="rlabel" aria-live="polite"></div>
+      <details class="more"><summary id="moreS"></summary><div id="crits"></div></details>
+    </section>
+    <section class="card">
+      <h2 id="comT"></h2>
+      <textarea id="com" maxlength="1000" aria-labelledby="comT"></textarea>
+    </section>
+    <section class="card">
+      <h2 id="conT"></h2>
+      <div class="grid2">
+        <input type="text" id="first" autocomplete="given-name" maxlength="60">
+        <input type="text" id="last" autocomplete="family-name" maxlength="60">
+        <input class="full" type="tel" id="phone" autocomplete="tel" maxlength="30">
+        <input class="full" type="email" id="email" autocomplete="email" maxlength="120">
+      </div>
+      <label class="chk"><input type="checkbox" id="consent"><span id="consentT"></span></label>
+      <label class="chk"><input type="checkbox" id="mkt"><span id="mktT"></span></label>
+      <div class="hint" id="conH"></div>
+      <div class="hint priv" id="privT"></div>
+    </section>
+    <input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <button class="send" id="send" type="submit" disabled></button>
+    <div class="hint" id="hint"></div>
+  </form>
+
+  <section class="card thanks" id="done" hidden>
+    <div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1 id="thx"></h1>
+    <div class="got" id="got"></div>
+    <p class="sub" id="thx2"></p>
+    <button class="link" id="again" type="button"></button>
+  </section>
+
+  <div class="foot" id="foot"></div>
 </div>
-<section class="hero">
-  <img class="bg" src="hero.jpg" alt="">
-  <div class="inner">
-    <p class="mono">Brazzaville · Poto-Poto</p>
-    <h1>Hôtel de la Paix</h1>
-    <p class="lead">Votre hôtel de haut standing à proximité de chez vous.</p>
-    <p><a class="btn inv" href="chambres.html">Voir les chambres</a></p>
-    <p class="cue mono" aria-hidden="true">Défiler ↓</p>
-  </div>
-</section>
-<main id="main">
-<section class="sec collage-sec">
-  <div class="collage wrap">
-    <p class="monogram" aria-hidden="true">P</p>
-    <figure class="c-big"><img src="chambre-standard.jpg" alt="Une chambre de l'Hôtel de la Paix" loading="lazy"></figure>
-    <figure class="c-small"><img src="restaurant.jpg" alt="Le restaurant de l'Hôtel de la Paix" loading="lazy"></figure>
-    <div class="c-text">
-      <p class="mono">Bienvenue à l'Hôtel de la Paix</p>
-      <h2>Séjourner, se retrouver, bien manger</h2>
-      <p class="sub">Poto-Poto, Brazzaville · aussi connu sous le nom de Léon Hôtel de la Paix</p>
-      <p>Chambres climatisées, appartements F3, restaurant, bar-lounge, pâtisserie et buffet : tout est réuni au même endroit, avec une réception ouverte jour et nuit.</p>
-      <p><a class="link" href="chambres.html">Voir les chambres</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="sec flush">
-  <div class="wrap head"><p class="mono">Table &amp; détente</p><h2>Sur place</h2></div>
-  <div class="panels" id="panels">
-    <a class="panel active" href="restaurant-bar.html#restaurant"><img src="restaurant.jpg" alt="" loading="lazy"><span class="vt">Restaurant</span><span class="ht"><small class="mono">Table &amp; détente</small><b>Restaurant</b></span></a>
-    <a class="panel" href="restaurant-bar.html#bar"><img src="bar.jpg" alt="" loading="lazy"><span class="vt">Bar &amp; lounge</span><span class="ht"><small class="mono">Salon et terrasse</small><b>Bar &amp; lounge</b></span></a>
-    <a class="panel" href="restaurant-bar.html#patisserie"><img src="patisserie.jpg" alt="" loading="lazy"><span class="vt">Pâtisserie</span><span class="ht"><small class="mono">Pâtisserie et buffet</small><b>Pâtisserie</b></span></a>
-    <a class="panel" href="chambres.html"><img src="chambre-excellence.jpg" alt="" loading="lazy"><span class="vt">En chambre</span><span class="ht"><small class="mono">Petit-déjeuner et repas</small><b>En chambre</b></span></a>
-  </div>
-</section>
-
-<section class="sec qsec" id="services">
-  <div class="wrap">
-    <div class="center narrow"><p class="mono">Services</p><h2 class="qh">Tout pour votre séjour</h2></div>
-    <div class="hl">
-      <div class="h"><b>24h/24</b><span class="mono">Réception</span></div>
-      <div class="h"><b>Aéroport</b><span class="mono">Navette</span></div>
-      <div class="h"><b>Détente</b><span class="mono">Massage et billard</span></div>
-      <div class="h"><b>Table</b><span class="mono">Restaurant, bar et pâtisserie</span></div>
-    </div>
-    <p class="center"><a class="btn inv" href="chambres.html#services">Tous les services</a></p>
-  </div>
-</section>
-
-<section class="sec" id="autour">
-  <div class="wrap">
-    <div class="head"><p class="mono">Le quartier</p><h2>Autour de l'hôtel</h2></div>
-    <div class="near">
-      <div class="n"><b>3,3 km</b><span class="mono">Aéroport Maya-Maya</span></div>
-      <div class="n"><b>Poto-Poto</b><span class="mono">46 rue Yakomas</span></div>
-      <div class="n"><b>24h/24</b><span class="mono">Réception, fast-food et supérette</span></div>
-    </div>
-    <p class="note-s">Une voiture est recommandée pour vos déplacements. Distances indicatives. Ouverture 24h/24 du fast-food et de la supérette <span class="tbc">à confirmer</span>.</p>
-    <div class="trio">
-      <img style="--r:1.6" src="terrasse.jpg" alt="Terrasse de l'Hôtel de la Paix" loading="lazy">
-      <img style="--r:1.6" src="reception.jpg" alt="Réception de l'Hôtel de la Paix" loading="lazy">
-      <img style="--r:1.6" src="salle-reunion.jpg" alt="Salle de réunion de l'Hôtel de la Paix" loading="lazy">
-    </div>
-  </div>
-</section>
-
-<section class="sec ruled news">
-  <div class="wrap split top">
-    <div><p class="mono">Votre avis compte</p><h2>Vous avez séjourné chez nous ?</h2><p>Dites-nous ce que vous avez aimé, en 30 secondes et sans compte.</p></div>
-    <div><p>Votre avis aide l'équipe à s'améliorer et aide les futurs voyageurs à choisir.</p><p><a class="btn inv" href="https://bowbosh22.github.io/paix-hotel-avis/index.html" target="_blank" rel="noopener">Donner votre avis</a></p></div>
-  </div>
-</section>
-
-<section class="nlb" aria-labelledby="nl-t">
-  <div class="nlb-ph"><img src="facade.jpg" alt="Façade de l'Hôtel de la Paix" loading="lazy"></div>
-  <div class="nlb-band">
-    <div class="nlb-in">
-      <h2 id="nl-t">Restons en contact</h2>
-      <form id="nl" novalidate>
-        <label for="nl-nom"><span>Nom</span><input id="nl-nom" name="nom" placeholder="Votre nom" autocomplete="name" required></label>
-        <label for="nl-mail"><span>E-mail</span><input id="nl-mail" name="email" type="email" placeholder="Votre e-mail" autocomplete="email" required></label>
-        <button class="btn" type="submit">S'inscrire</button>
-        <label class="check" for="nl-ok"><input id="nl-ok" type="checkbox" required> J'accepte de recevoir les actualités et offres de l'Hôtel de la Paix. Désinscription possible à tout moment.</label>
-        <p id="nl-msg" class="sent" hidden></p>
-      </form>
-    </div>
-  </div>
-</section>
-</main>
-<a class="wa" href="https://wa.me/242066797580?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20l%27H%C3%B4tel%20de%20la%20Paix." target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
-<aside class="rate" id="rate" aria-label="Réservation directe">
-  <button class="rate-x" id="rateX" type="button" aria-label="Fermer">✕</button>
-  <p class="mono">Réservation directe</p>
-  <p class="rate-t">Directement auprès de l'hôtel.</p>
-  <a class="btn sm" href="contact.html#reserver">Vérifier les disponibilités</a>
-</aside>
-<footer class="site"><div class="wrap">
-  <div><b class="brand-f"><img class="mark" src="logo-mark.png" alt="" width="36" height="36"><span class="wm"><b>LA PAIX</b><i>HÔTEL</i></span></b><p>46 rue Yakomas, Poto-Poto<br>Brazzaville, République du Congo</p></div>
-  <div><p class="mono">Explorer</p><a href="chambres.html">Chambres</a><a href="restaurant-bar.html">Restaurant &amp; Bar</a><a href="evenements.html">Événements</a><a href="galerie.html">Galerie</a></div>
-  <div><p class="mono">Séjour</p><a href="chambres.html#services">Services</a><a href="index.html#autour">Autour de l'hôtel</a><a href="contact.html#reserver">Réservations</a></div>
-  <div><p class="mono">Contact</p><a href="tel:+242066797580">+242 06 679 75 80</a><span>E-mail <span class="tbc">à confirmer</span></span><a href="https://bowbosh22.github.io/paix-hotel-avis/index.html" target="_blank" rel="noopener">Donner votre avis</a></div>
-  <p class="legal">Maquette de démonstration par l'Atelier KPM, non officielle. Les visuels « Photo à venir » seront remplacés par les photos de l'hôtel. Les mentions « à confirmer » attendent la validation de la direction.</p>
-</div></footer>
-<script src="script.js" defer></script>
-<script>
-(function(){
-  var ps=[].slice.call(document.querySelectorAll('#panels .panel'));
-  function act(p){ps.forEach(function(x){x.classList.toggle('active',x===p);});}
-  ps.forEach(function(p){p.addEventListener('mouseenter',function(){act(p);});p.addEventListener('focus',function(){act(p);});});
-})();
-</script>
-<script>  (function(){var f=document.getElementById('nl'),m=document.getElementById('nl-msg'),SB='https://eetuxvpykvedlsujxxvd.supabase.co',K='sb_publishable_g5yhqAHpirBpQmeBWjw5PQ_qwC762me';
-function say(t,ok){m.hidden=false;m.textContent=t;m.setAttribute('role','status');m.style.color=ok?'':'#ff8a8a'}
-f.addEventListener('submit',function(e){e.preventDefault();
- var nom=document.getElementById('nl-nom').value.trim(),mail=document.getElementById('nl-mail').value.trim().toLowerCase(),okc=document.getElementById('nl-ok').checked,b=f.querySelector('button[type=submit]');
- if(!nom)return say('Indiquez votre nom.');
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail))return say('Indiquez une adresse e-mail valide.');
- if(!okc)return say('Cochez la case pour accepter de recevoir nos communications.');
- var lab=b.textContent;b.disabled=true;b.textContent='Envoi…';
- var ctl=typeof AbortController!=='undefined'?new AbortController():null,tm=ctl&&setTimeout(function(){ctl.abort()},15000);
- fetch(SB+'/rest/v1/abonnes',{method:'POST',headers:{apikey:K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({nom:nom,email:mail,consentement:true,source:'site'}),signal:ctl?ctl.signal:undefined})
- .then(function(r){clearTimeout(tm);b.disabled=false;b.textContent=lab;
-  if(r.ok){f.reset();say('Merci '+nom+' ! Votre inscription est bien enregistrée.',true)}
-  else if(r.status===409){f.reset();say('Cette adresse est déjà inscrite. Merci !',true)}
-  else say("L'inscription n'a pas pu être enregistrée. Réessayez dans un instant.")},
-  function(){clearTimeout(tm);b.disabled=false;b.textContent=lab;say("Connexion impossible. Réessayez dans un instant.")});
-});})();</script>
+<script src="config.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
