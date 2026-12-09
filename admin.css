@@ -149,3 +149,9 @@
 .premln{margin:.35rem 0 .1rem;font-size:.9rem;color:#5b4500;background:#fbf5e0;border-radius:10px;padding:.5rem .7rem}
 .premb{font:700 .72rem var(--display);border:1.5px solid #c9a227;background:#fff;color:#7a5a00;border-radius:2rem;padding:.35rem .75rem;cursor:pointer;margin-left:.4rem}
 .premb.add{margin-left:0}
+
+/* Filtre des avis */
+.rflt{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.2rem 0 .4rem}
+.rflt .chips{margin-top:0}
+.rflt .chips button b{margin-left:.25rem;opacity:.7}
+.rflt select{font:600 .8rem var(--display);border:1.5px solid var(--soft);border-radius:.6rem;padding:.45rem .6rem;background:#fff;color:var(--ink)}
