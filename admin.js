@@ -27,7 +27,7 @@ function seed(){
    patisserie:[[5,'Croissants frais, un régal.'],[5,'Gâteau d\'anniversaire parfait.'],[4,'Très bon pain, merci.'],[3,'Bon mais cher.'],[5,''],[4,'']],
    fastfood:[[4,'Rapide et efficace.'],[5,'Burger excellent.'],[3,'Frites tièdes.'],[2,"Trop d'attente pour un fast-food."],[4,''],[5,'Très bon !']]};
   var CL=[['Awa','Ndinga','+242 06 412 31 08','awa.ndinga@mail.com'],['Jean','Mavoungou','+242 05 521 77 90',''],['Marie','Okemba','+242 06 788 02 14','marie.okemba@mail.com'],['Paul','Itoua','+242 05 604 19 33',''],['Grâce','Mabiala','+242 06 230 45 61','grace.m@mail.com'],['Patrick','Bouanga','+242 06 933 88 02',''],['Sandrine','Ebata','','sandrine.ebata@mail.com'],['Olivier','Tsoumou','+242 05 117 64 25','o.tsoumou@mail.com'],['Nadège','Loubaki','+242 06 355 90 17',''],['Thierry','Malonga','+242 05 842 36 70','thierry.m@mail.com'],['Chantal','Kiongo','+242 06 470 51 83',''],['David','Moukoko','+33 6 12 34 56 78','david.moukoko@mail.com']];
-  var rooms=['101','102','104','105','108','201','203','205','207','210'],out=[],now=Date.now();
+  var rooms=['102','104','105','108','110','211','212','215','216','219','221','322','324','326'],out=[],now=Date.now();
   var keys=['hebergement','hebergement','restaurant','restaurant','patisserie','fastfood','hebergement','restaurant'];
   for(var i=0;i<150;i++){
     var s=keys[Math.floor(rnd()*keys.length)],pool=P[s],it=pool[Math.floor(rnd()*pool.length)];

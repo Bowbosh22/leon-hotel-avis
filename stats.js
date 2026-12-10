@@ -56,6 +56,9 @@ function syncNav(){
     pk.value=period==='month'?anchor.getFullYear()+'-'+pad(anchor.getMonth()+1):anchor.getFullYear()+'-'+pad(anchor.getMonth()+1)+'-'+pad(anchor.getDate())}
   $('nx').disabled=isCurrent()||buckets(shift(anchor,1))[0].s>Date.now();
 }
+/* Catégories de chambres du Léon Hotel (numéros fournis par l'hôtel) */
+var CAT={standard:'102 103 104 106 107 108 109 110 217 221 322 323'.split(' '),excellence:'105 211 215 218 219 325'.split(' '),superieure:'212 214 216 220 228 324 326 327'.split(' ')};
+function inCat(a,c){var m=/^Chambre\s+(\S+)$/i.exec(a.lieu||'');return !!m&&CAT[c].indexOf(m[1])>=0}
 function key(a){return a.lieu||a.service}
 function label(a){return a.lieu?SVC[a.service]+' · '+a.lieu:SVC[a.service]}
 function fill(){
@@ -69,6 +72,7 @@ function pass(a,skipSvc){
   if(!skipSvc&&$('fs').value&&a.service!==$('fs').value)return false;
   if($('fn').value&&a.note!==+$('fn').value)return false;
   if($('fl').value&&key(a)!==$('fl').value)return false;
+  if($('fc')&&$('fc').value&&!inCat(a,$('fc').value))return false;
   return true;
 }
 function avg(l){return l.length?l.reduce(function(s,a){return s+a.note},0)/l.length:null}
@@ -112,6 +116,6 @@ $('nx').addEventListener('click',function(){anchor=shift(anchor,1);render()});
 $('todayB').addEventListener('click',function(){anchor=new Date();render()});
 $('pick').addEventListener('change',function(){var v=this.value;if(!v)return;var p=v.split('-');anchor=period==='month'?new Date(+p[0],+p[1]-1,1):new Date(+p[0],+p[1]-1,+p[2]);render()});
 $('pickY').addEventListener('change',function(){anchor=new Date(+this.value,0,1);render()});
-['fs','fn','fl'].forEach(function(i){$(i).addEventListener('change',render)});
+['fs','fn','fc','fl'].forEach(function(i){$(i).addEventListener('change',render)});
 Store.ready().then(function(){ALL=Store.all();fill();render()});
 })();
